@@ -335,6 +335,7 @@
             z-index: 2;
             text-align: center;
             padding: 0 24px;
+            width: 100%;
         }
 
         .hero-eyebrow {
@@ -1295,6 +1296,119 @@
         <div class="hero-content">
             <img src="/logos/logo-teamsuma-blanco-trim.png" alt="Team Scaglia · Red Suma" style="width: min(440px, 80vw); height: auto; display: block; margin: 0 auto;">
             <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Team Scaglia · Inmobiliaria en CABA y Zona Norte</h1>
+
+            <style>
+                .hero-search { margin:40px auto 0; max-width:1120px; width:84%; display:flex; align-items:stretch; background:rgba(14,20,36,0.40); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.18); border-radius:16px; padding:10px; }
+                .hs-field { flex:1; display:flex; flex-direction:column; gap:4px; padding:13px 28px; position:relative; text-align:left; }
+                .hs-field + .hs-field::before { content:''; position:absolute; left:0; top:12px; bottom:12px; width:1px; background:rgba(255,255,255,0.18); }
+                .hs-field label { font-size:9.5px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,0.6); }
+                /* Select nativo (se usa en mobile): robusto, oscuro */
+                .hs-native { display:none; width:100%; appearance:none; -webkit-appearance:none; color-scheme:dark; background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23ffffff' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 2px center; border:none; outline:none; color:#fff; font-family:'Montserrat',sans-serif; font-size:15px; font-weight:400; cursor:pointer; padding-right:22px; }
+                .hs-native option { color:#1a1a1a; }
+                /* Dropdown glass a medida (se usa en desktop) */
+                .hs-dd { position:relative; }
+                .hs-dd-btn { appearance:none; background:transparent; border:none; outline:none; width:100%; padding:0; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:10px; color:#fff; font-family:'Montserrat',sans-serif; font-size:15px; font-weight:400; text-align:left; }
+                .hs-dd-btn .chev { width:11px; height:7px; flex:0 0 auto; transition:transform .2s; }
+                .hs-dd.open .hs-dd-btn .chev { transform:rotate(180deg); }
+                .hs-dd-panel { position:absolute; top:calc(100% + 16px); left:-10px; min-width:210px; max-height:300px; overflow-y:auto; background:rgba(14,20,36,0.82); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,0.18); border-radius:12px; box-shadow:0 18px 44px rgba(0,0,0,0.4); padding:6px; z-index:50; opacity:0; visibility:hidden; transform:translateY(-6px); transition:opacity .16s ease, transform .16s ease, visibility .16s; }
+                .hs-dd.open .hs-dd-panel { opacity:1; visibility:visible; transform:none; }
+                .hs-dd-opt { padding:10px 13px; border-radius:8px; color:rgba(255,255,255,0.82); font-size:14px; cursor:pointer; display:flex; align-items:center; gap:9px; white-space:nowrap; }
+                .hs-dd-opt::before { content:''; width:13px; flex:0 0 auto; font-size:12px; line-height:1; color:#fff; }
+                .hs-dd-opt.sel::before { content:'✓'; }
+                .hs-dd-opt:hover { background:rgba(255,255,255,0.12); color:#fff; }
+                .hs-dd-opt.sel { color:#fff; font-weight:500; }
+                .hs-dd-panel::-webkit-scrollbar { width:7px; }
+                .hs-dd-panel::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.22); border-radius:10px; }
+                .hs-btn { flex:0 0 auto; margin-left:6px; display:inline-flex; align-items:center; gap:8px; background:#fff; color:#253C64; border:none; border-radius:12px; padding:0 32px; font-family:'Montserrat',sans-serif; font-size:14px; font-weight:600; letter-spacing:.02em; cursor:pointer; transition:background .2s; }
+                .hs-btn:hover { background:#eef1f6; }
+                @media (max-width:720px){
+                    .hero-search { flex-direction:column; padding:6px; background:rgba(14,20,36,0.55); }
+                    .hs-field { padding:11px 18px; }
+                    .hs-field + .hs-field::before { display:none; }
+                    .hs-field + .hs-field { border-top:1px solid rgba(255,255,255,0.12); }
+                    .hs-btn { width:100%; justify-content:center; padding:15px; margin:6px 0 0; }
+                    .hs-native { display:block; }
+                    .hs-dd { display:none; }
+                }
+            </style>
+            <form class="hero-search" id="heroSearch" aria-label="Buscador de propiedades">
+                <div class="hs-field"><label>Operación</label>
+                    <select class="hs-native" id="hsOpSel" aria-label="Operación"><option value="">Todas</option><option value="SALE">Venta</option><option value="RENT">Alquiler</option></select>
+                    <div class="hs-dd" id="hsOp" data-for="hsOpSel" data-value="">
+                        <button type="button" class="hs-dd-btn"><span class="hs-dd-val">Todas</span><svg class="chev" viewBox="0 0 10 6" fill="none" stroke="#fff" stroke-width="1.4"><path d="M1 1l4 4 4-4" stroke-linecap="round"/></svg></button>
+                        <div class="hs-dd-panel">
+                            <div class="hs-dd-opt sel" data-value="">Todas</div>
+                            <div class="hs-dd-opt" data-value="SALE">Venta</div>
+                            <div class="hs-dd-opt" data-value="RENT">Alquiler</div>
+                        </div></div></div>
+                <div class="hs-field"><label>Tipo</label>
+                    <select class="hs-native" id="hsTypeSel" aria-label="Tipo"><option value="">Todos</option><option value="APARTMENT">Departamento</option><option value="HOUSE">Casa</option><option value="PH">PH</option><option value="LAND">Terreno</option><option value="COMMERCIAL">Local comercial</option><option value="OFFICE">Oficina</option><option value="PARKING">Cochera</option></select>
+                    <div class="hs-dd" id="hsType" data-for="hsTypeSel" data-value="">
+                        <button type="button" class="hs-dd-btn"><span class="hs-dd-val">Todos</span><svg class="chev" viewBox="0 0 10 6" fill="none" stroke="#fff" stroke-width="1.4"><path d="M1 1l4 4 4-4" stroke-linecap="round"/></svg></button>
+                        <div class="hs-dd-panel">
+                            <div class="hs-dd-opt sel" data-value="">Todos</div>
+                            <div class="hs-dd-opt" data-value="APARTMENT">Departamento</div>
+                            <div class="hs-dd-opt" data-value="HOUSE">Casa</div>
+                            <div class="hs-dd-opt" data-value="PH">PH</div>
+                            <div class="hs-dd-opt" data-value="LAND">Terreno</div>
+                            <div class="hs-dd-opt" data-value="COMMERCIAL">Local comercial</div>
+                            <div class="hs-dd-opt" data-value="OFFICE">Oficina</div>
+                            <div class="hs-dd-opt" data-value="PARKING">Cochera</div>
+                        </div></div></div>
+                <div class="hs-field"><label>Zona</label>
+                    <select class="hs-native" id="hsZonaSel" aria-label="Zona"><option value="">Todas</option></select>
+                    <div class="hs-dd" id="hsZona" data-for="hsZonaSel" data-value="">
+                        <button type="button" class="hs-dd-btn"><span class="hs-dd-val">Todas</span><svg class="chev" viewBox="0 0 10 6" fill="none" stroke="#fff" stroke-width="1.4"><path d="M1 1l4 4 4-4" stroke-linecap="round"/></svg></button>
+                        <div class="hs-dd-panel"><div class="hs-dd-opt sel" data-value="">Todas</div></div></div></div>
+                <button type="submit" class="hs-btn">Buscar →</button>
+            </form>
+            <script>
+            (function(){
+                var API=(location.hostname.indexOf('localhost')>=0||location.hostname.indexOf('127.0.0.1')>=0)?'https://www.teamscaglia.com/api/properties':'/api/properties';
+                var form=document.getElementById('heroSearch'); if(!form) return;
+                var ddOp=document.getElementById('hsOp'), ddType=document.getElementById('hsType'), ddZona=document.getElementById('hsZona');
+
+                function closeAll(){ var o=document.querySelectorAll('.hs-dd.open'); for(var i=0;i<o.length;i++) o[i].classList.remove('open'); }
+                document.addEventListener('click', closeAll);
+
+                function initDD(dd){
+                    var btn=dd.querySelector('.hs-dd-btn'), val=dd.querySelector('.hs-dd-val'), panel=dd.querySelector('.hs-dd-panel');
+                    btn.addEventListener('click', function(e){ e.stopPropagation(); var open=dd.classList.contains('open'); closeAll(); if(!open) dd.classList.add('open'); });
+                    panel.addEventListener('click', function(e){
+                        e.stopPropagation();
+                        var o=e.target.closest('.hs-dd-opt'); if(!o) return;
+                        dd.setAttribute('data-value', o.getAttribute('data-value'));
+                        val.textContent=o.textContent;
+                        var opts=panel.querySelectorAll('.hs-dd-opt'); for(var i=0;i<opts.length;i++) opts[i].classList.remove('sel');
+                        o.classList.add('sel');
+                        var sel=document.getElementById(dd.getAttribute('data-for')); if(sel) sel.value=o.getAttribute('data-value');
+                        dd.classList.remove('open');
+                    });
+                }
+                initDD(ddOp); initDD(ddType); initDD(ddZona);
+
+                // Poblar Zona desde la API
+                fetch(API).then(function(r){return r.json();}).then(function(d){
+                    var data=Array.isArray(d)?d:(d.data||[]); var z=[], panel=ddZona.querySelector('.hs-dd-panel');
+                    data.forEach(function(p){ var l=p.location||{}; var v=l.neighborhood||l.city; if(v && !/^[A-Z]?\d{3,}/.test(v) && z.indexOf(v)<0) z.push(v); });
+                    z.sort(function(a,b){return a.localeCompare(b);});
+                    var nativeZona=document.getElementById('hsZonaSel');
+                    z.forEach(function(v){
+                        var o=document.createElement('div'); o.className='hs-dd-opt'; o.setAttribute('data-value', v); o.textContent=v; panel.appendChild(o);
+                        if(nativeZona){ var so=document.createElement('option'); so.value=v; so.textContent=v; nativeZona.appendChild(so); }
+                    });
+                }).catch(function(){});
+
+                form.addEventListener('submit', function(e){
+                    e.preventDefault();
+                    var op=document.getElementById('hsOpSel').value, ty=document.getElementById('hsTypeSel').value, zn=document.getElementById('hsZonaSel').value;
+                    var q=new URLSearchParams();
+                    if(op)q.set('op',op); if(ty)q.set('tipo',ty); if(zn)q.set('zona',zn);
+                    if(window.gtag) gtag('event','buscador_home',{operacion:op||'todas', tipo:ty||'todos'});
+                    window.location.href='/propiedades/'+(q.toString()?('?'+q.toString()):'');
+                });
+            })();
+            </script>
         </div>
     </section>
 
@@ -1401,7 +1515,7 @@
                 <div class="props-track" id="propsTrack"></div>
             </div>
             <div class="props-more reveal">
-                <a href="https://propiedades.redsuma.com.ar/t/team-guillermo-scaglia" target="_blank" rel="noopener">Ver todas las propiedades del Team</a>
+                <a href="/propiedades/">Ver todas las propiedades del Team</a>
             </div>
             <p style="margin-top:40px; font-size:11px; font-weight:300; color:var(--text-light); letter-spacing:0.03em; line-height:1.7;">VL Realtor SRL · Martillero responsable: Diego Mastrangelo · CPI 7615 · CSI 6609.</p>
         </div>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Google Analytics 4 con consentimiento de cookies -->
+    <script src="/analytics-consent.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propiedades · Team Scaglia</title>
+    <meta name="description" content="Buscá entre todas las propiedades del Team Scaglia · Red Suma: departamentos, casas, PH y más en venta y alquiler en CABA y Zona Norte.">
+    <link rel="canonical" href="https://www.teamscaglia.com/propiedades/">
+    <meta name="theme-color" content="#253C64">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        :root { --navy:#253C64; --ink:#1a1a1a; --muted:#5d6470; --line:#e7e8eb; --bg:#ffffff; --off:#f6f7f9; --amber:#c47d12; }
+        body { font-family:'Montserrat',sans-serif; color:var(--ink); background:var(--off); line-height:1.5; -webkit-font-smoothing:antialiased; }
+        a { color:inherit; text-decoration:none; }
+
+        .top { position:sticky; top:0; z-index:30; background:var(--navy); padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+        .top img { height:44px; display:block; }
+        .top .back { color:rgba(255,255,255,.85); font-size:11px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; }
+        .top .back:hover { color:#fff; }
+
+        .hero { background:var(--navy); color:#fff; padding:34px 24px 26px; text-align:center; }
+        .hero .eyebrow { font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.6); margin-bottom:12px; }
+        .hero h1 { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(30px,5vw,46px); line-height:1.05; }
+
+        .filtros-wrap { background:var(--off); padding:22px 24px 6px; position:sticky; top:60px; z-index:20; }
+        .filtros { max-width:1260px; margin:0 auto; background:var(--bg); border:1px solid var(--line); border-radius:16px; box-shadow:0 6px 22px rgba(0,0,0,.06); padding:16px 18px; display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap; }
+        .fg { display:flex; flex-direction:column; gap:6px; flex:1 1 126px; min-width:112px; }
+        .fg label { font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding-left:2px; }
+        .fg select, .fg input[type=search] { appearance:none; -webkit-appearance:none; border:1px solid var(--line); border-radius:11px; padding:13px 15px; font-family:inherit; font-size:14.5px; color:var(--ink); width:100%; background-color:var(--off); }
+        .fg select { padding-right:34px; cursor:pointer; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%235d6470' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; }
+        .fg select:focus, .fg input:focus { outline:none; border-color:var(--navy); }
+        .btn-mas { background:var(--off); border:1px solid var(--line); border-radius:11px; padding:0 18px; height:48px; font-family:inherit; font-size:13px; font-weight:600; color:var(--navy); cursor:pointer; display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
+        .btn-mas .chev { transition:transform .2s; display:inline-block; }
+        .btn-mas.open .chev { transform:rotate(180deg); }
+        .btn-clear { font-size:12.5px; color:var(--navy); font-weight:500; cursor:pointer; background:none; border:none; font-family:inherit; white-space:nowrap; padding-bottom:14px; }
+        .btn-clear:hover { text-decoration:underline; }
+
+        .filtros-mas { width:100%; display:none; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:14px; margin-top:16px; padding-top:18px; border-top:1px solid var(--line); }
+        .filtros-mas.open { display:grid; }
+        .filtros-mas .fg-wide { grid-column:1 / -1; }
+        .fg-check { display:flex; flex-direction:row; gap:20px; align-items:center; padding-top:22px; }
+        .chk { display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--ink); cursor:pointer; text-transform:none; letter-spacing:0; font-weight:400; }
+        .chk input { width:17px; height:17px; accent-color:var(--navy); cursor:pointer; }
+
+        .resumen { max-width:1200px; margin:0 auto; padding:16px 24px 4px; font-size:13px; color:var(--muted); }
+        .resumen b { color:var(--ink); font-weight:600; }
+
+        .grid { max-width:1200px; margin:0 auto; padding:18px 24px 64px; display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:22px; }
+        .card { background:var(--bg); border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; transition:box-shadow .25s, transform .25s; }
+        .card:hover { box-shadow:0 14px 34px rgba(0,0,0,.12); transform:translateY(-3px); }
+        .card-img { position:relative; aspect-ratio:4/3; background:#e9ebef center/cover no-repeat; }
+        .card-badges { position:absolute; top:12px; left:12px; display:flex; gap:7px; flex-wrap:wrap; }
+        .badge { font-size:10px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; padding:5px 10px; border-radius:7px; color:#fff; background:var(--navy); }
+        .badge.op-rent { background:#2b6cb0; }
+        .badge.ty { background:#444a58; }
+        .badge.st-res { background:var(--amber); }
+        .badge.st-neg { background:#7a5cc4; }
+        .card-body { padding:16px 17px 18px; display:flex; flex-direction:column; gap:7px; flex:1; }
+        .card-price { font-size:19px; font-weight:600; color:var(--navy); }
+        .card-title { font-size:14px; font-weight:500; line-height:1.35; color:var(--ink); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+        .card-loc { font-size:12.5px; color:var(--muted); }
+        .card-feats { margin-top:auto; padding-top:11px; border-top:1px solid var(--line); display:flex; gap:14px; font-size:12px; color:var(--muted); flex-wrap:wrap; }
+
+        .state { max-width:1200px; margin:0 auto; padding:60px 24px; text-align:center; color:var(--muted); font-size:15px; }
+        .skeleton { background:linear-gradient(90deg,#eee 25%,#f5f5f5 37%,#eee 63%); background-size:400% 100%; animation:sk 1.4s ease infinite; }
+        @keyframes sk { 0%{background-position:100% 0} 100%{background-position:-100% 0} }
+        .sk-card { height:330px; border-radius:16px; }
+
+        .disclaimer { background:#111; padding:32px 24px; }
+        .disclaimer p { max-width:960px; margin:0 auto; font-size:12px; font-weight:300; color:#c8c8c8; line-height:1.9; text-align:center; letter-spacing:.03em; }
+        .site-footer { background:#0a0a0a; padding:40px 56px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+        .site-footer .f-logo img { height:52px; width:auto; display:block; opacity:.85; }
+        .site-footer .f-copy { font-size:11px; color:#9a9a9a; letter-spacing:.05em; }
+        .site-footer .f-copy a { color:#9a9a9a; text-decoration:none; }
+        @media (max-width:600px){ .site-footer{ flex-direction:column; gap:16px; text-align:center; padding:32px 24px; } }
+        @media (max-width:680px){ .grid{ padding:16px; gap:16px; } .filtros{ gap:12px; } .fg{ flex:1 1 44%; min-width:0; } .btn-mas{ flex:1 1 100%; justify-content:center; } }
+    </style>
+</head>
+<body>
+    <header class="top">
+        <a href="/"><img src="/logos/logo-teamsuma-blanco-trim.png" alt="Team Scaglia · Red Suma"></a>
+        <a href="/" class="back">← Inicio</a>
+    </header>
+
+    <section class="hero">
+        <p class="eyebrow">Team Scaglia · Red Suma</p>
+        <h1>Encontrá tu próxima propiedad</h1>
+    </section>
+
+    <div class="filtros-wrap">
+        <div class="filtros">
+            <div class="fg"><label>Operación</label><select id="fop"><option value="">Todas</option></select></div>
+            <div class="fg"><label>Tipo</label><select id="ftype"><option value="">Todos</option></select></div>
+            <div class="fg"><label>Zona</label><select id="fzona"><option value="">Todas</option></select></div>
+            <div class="fg"><label>Dormitorios</label><select id="fdorm">
+                <option value="">Cualquiera</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option>
+            </select></div>
+            <div class="fg"><label>Precio hasta</label><select id="fprice">
+                <option value="">Sin límite</option><option value="50000">USD 50.000</option><option value="100000">USD 100.000</option><option value="150000">USD 150.000</option><option value="200000">USD 200.000</option><option value="300000">USD 300.000</option><option value="500000">USD 500.000</option><option value="1000000">USD 1.000.000</option>
+            </select></div>
+            <div class="fg"><label>Ordenar</label><select id="fsort">
+                <option value="destacadas">Destacadas</option><option value="recent">Más recientes</option><option value="price_asc">Precio: menor a mayor</option><option value="price_desc">Precio: mayor a menor</option>
+            </select></div>
+            <button type="button" class="btn-mas" id="btnMas">Más filtros <span class="chev">▾</span></button>
+            <button class="btn-clear" id="clear" style="display:none">Limpiar filtros</button>
+
+            <div class="filtros-mas" id="filtrosMas">
+                <div class="fg fg-wide"><label>Buscar (barrio, dirección o código)</label><input type="search" id="fq" placeholder="Ej: Recoleta, Arenales, RS026913…"></div>
+                <div class="fg"><label>Estado</label><select id="festado">
+                    <option value="">Todos</option><option value="ACTIVE">Disponible</option><option value="RESERVED">Reservada</option><option value="NEGOTIATION">En negociación</option>
+                </select></div>
+                <div class="fg"><label>Ambientes</label><select id="famb">
+                    <option value="">Cualquiera</option><option value="1">1 ambiente</option><option value="2">2 ambientes</option><option value="3">3 ambientes</option><option value="4">4+ ambientes</option>
+                </select></div>
+                <div class="fg"><label>Baños</label><select id="fbath">
+                    <option value="">Cualquiera</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option>
+                </select></div>
+                <div class="fg"><label>Precio desde (USD)</label><select id="fpmin">
+                    <option value="">Sin mínimo</option><option value="50000">USD 50.000</option><option value="100000">USD 100.000</option><option value="150000">USD 150.000</option><option value="200000">USD 200.000</option><option value="300000">USD 300.000</option><option value="500000">USD 500.000</option>
+                </select></div>
+                <div class="fg"><label>Superficie desde (m²)</label><select id="fsup">
+                    <option value="">Cualquiera</option><option value="30">30 m²</option><option value="50">50 m²</option><option value="80">80 m²</option><option value="100">100 m²</option><option value="150">150 m²</option><option value="200">200 m²</option>
+                </select></div>
+                <div class="fg"><label>Cochera</label><select id="fgarage">
+                    <option value="">Indistinto</option><option value="yes">Con cochera</option><option value="no">Sin cochera</option>
+                </select></div>
+                <div class="fg fg-check">
+                    <label class="chk"><input type="checkbox" id="fcredito"> Apto crédito</label>
+                    <label class="chk"><input type="checkbox" id="ffinanc"> Financiación</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="resumen"><span id="count">Cargando propiedades…</span></div>
+    <div class="grid" id="grid"></div>
+    <div class="state" id="state" style="display:none"></div>
+
+    <div class="disclaimer">
+        <p>Somos parte del equipo RED SUMA. VL Realtor SRL · Martillero responsable: Diego Mastrangelo CPI 7615 CSI 6609. En cumplimiento de las leyes vigentes que regulan el corretaje inmobiliario, Ley 25.028, Ley 22.802 de Lealtad Comercial, Ley 24.240 de Defensa al Consumidor, las normas del Código Civil y Comercial de la Nación y Constitucionales, los agentes NO ejercen el corretaje inmobiliario. Todas las operaciones inmobiliarias son objeto de intermediación y conclusión por parte de los martilleros y corredores colegiados, cuyos datos se exhiben debajo del nombre de la inmobiliaria.</p>
+    </div>
+    <footer class="site-footer">
+        <span class="f-logo"><img src="/logos/logo-teamsuma-blanco-trim.png" alt="Team Scaglia · Red Suma"></span>
+        <span class="f-copy">© 2026 · Team Scaglia · Red Suma · Buenos Aires</span>
+        <span class="f-copy"><a href="/privacidad/">Política de privacidad</a> · <a href="#" onclick="event.preventDefault();if(window.abrirPreferenciasCookies)window.abrirPreferenciasCookies();">Preferencias de cookies</a></span>
+    </footer>
+
+    <script>
+    (function(){
+        var API = (location.hostname.indexOf('localhost')>=0 || location.hostname.indexOf('127.0.0.1')>=0)
+            ? 'https://www.teamscaglia.com/api/properties' : '/api/properties';
+        var DETAIL = 'https://propiedades.redsuma.com.ar/';
+        var dolar = 0; // cotización USD oficial (dolarapi) para ordenar ARS vs USD
+
+        var OP = { SALE:'Venta', RENT:'Alquiler', TEMPORARY_RENT:'Alquiler temporal' };
+        var TYPE = { APARTMENT:'Departamento', HOUSE:'Casa', PH:'PH', LAND:'Terreno', COMMERCIAL:'Local comercial', OFFICE:'Oficina', PARKING:'Cochera', STUDIO:'Monoambiente', WAREHOUSE:'Depósito', FARM:'Campo', HOTEL:'Hotel', BUSINESS:'Fondo de comercio' };
+        var STBADGE = { RESERVED:'Reservada', NEGOTIATION:'En negociación' };
+        var VISIBLE = { ACTIVE:1, RESERVED:1, NEGOTIATION:1 }; // no mostramos vendidas/vencidas
+
+        var all=[], grid=document.getElementById('grid'), stateEl=document.getElementById('state'), countEl=document.getElementById('count'), clearBtn=document.getElementById('clear');
+        var elOp=g('fop'), elType=g('ftype'), elZona=g('fzona'), elDorm=g('fdorm'), elPrice=g('fprice'), elSort=g('fsort');
+        var elQ=g('fq'), elEstado=g('festado'), elAmb=g('famb'), elBath=g('fbath'), elPmin=g('fpmin'), elSup=g('fsup'), elGarage=g('fgarage'), elCred=g('fcredito'), elFin=g('ffinanc');
+        var btnMas=g('btnMas'), filtrosMas=g('filtrosMas');
+        function g(id){ return document.getElementById(id); }
+
+        function money(p){ if(!p||p.amount==null) return 'Consultar'; return (p.currency||'')+' '+Number(p.amount).toLocaleString('es-AR'); }
+        function usdValue(p){ var pc=p.price||{}; var a=pc.amount||0; if(pc.currency==='USD') return a; if(pc.currency==='ARS'&&dolar>0) return a/dolar; return a; }
+        function esc(s){ return (s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+        function zona(p){ var l=p.location||{}; return l.neighborhood || l.city || ''; }
+        function locTxt(p){ var l=p.location||{}; return [l.address, l.city].filter(Boolean).join(', '); }
+        function isZip(s){ return /^[A-Z]?\d{3,}/.test(s||''); }
+        function m2(p){ var f=p.features||{}; return f.covered_area_m2 || f.total_area_m2 || 0; }
+        function stGroup(s){ s=(s||'').toUpperCase(); if(s==='ACTIVE'||s==='AVAILABLE')return 'ACTIVE'; if(s.indexOf('RESERV')>=0)return 'RESERVED'; if(s.indexOf('NEGOCIA')>=0||s.indexOf('NEGOTIAT')>=0)return 'NEGOTIATION'; return 'OTHER'; }
+
+        function card(p){
+            var f=p.features||{}, feats=[];
+            if(f.rooms) feats.push('<span>'+f.rooms+' amb.</span>');
+            if(f.bedrooms) feats.push('<span>'+f.bedrooms+' dorm.</span>');
+            if(f.bathrooms) feats.push('<span>'+f.bathrooms+' baño'+(f.bathrooms>1?'s':'')+'</span>');
+            if(m2(p)) feats.push('<span>'+m2(p)+' m²</span>');
+            var badges='<span class="badge '+(p.operation_type==='RENT'?'op-rent':'')+'">'+(OP[p.operation_type]||p.operation_type)+'</span>';
+            if(TYPE[p.property_type]) badges+='<span class="badge ty">'+TYPE[p.property_type]+'</span>';
+            var g2=stGroup(p.status);
+            if(STBADGE[g2]) badges+='<span class="badge '+(g2==='RESERVED'?'st-res':'st-neg')+'">'+STBADGE[g2]+'</span>';
+            var img=p.cover_image?'style="background-image:url(\''+p.cover_image+'\')"':'';
+            return '<a class="card" href="'+DETAIL+encodeURIComponent(p.slug)+'" target="_blank" rel="noopener">'
+                +'<div class="card-img" '+img+'><div class="card-badges">'+badges+'</div></div>'
+                +'<div class="card-body"><div class="card-price">'+money(p.price)+'</div>'
+                +'<div class="card-title">'+esc(p.title)+'</div><div class="card-loc">'+esc(locTxt(p))+'</div>'
+                +(feats.length?'<div class="card-feats">'+feats.join('')+'</div>':'')+'</div></a>';
+        }
+
+        function apply(){
+            var op=elOp.value, ty=elType.value, zn=elZona.value, dm=+elDorm.value||0, pr=+elPrice.value||0, sort=elSort.value;
+            var q=(elQ.value||'').toLowerCase().trim(), est=elEstado.value, amb=elAmb.value, ba=+elBath.value||0, pmin=+elPmin.value||0, sup=+elSup.value||0, gar=elGarage.value, cred=elCred.checked, fin=elFin.checked;
+            var v=all.filter(function(p){
+                var gr=stGroup(p.status);
+                if(!VISIBLE[gr]) return false;
+                if(est && gr!==est) return false;
+                if(op && p.operation_type!==op) return false;
+                if(ty && p.property_type!==ty) return false;
+                if(zn && zona(p)!==zn) return false;
+                var f=p.features||{};
+                if(dm && !(f.bedrooms>=dm)) return false;
+                if(amb){ if(amb==='4'){ if(!(f.rooms>=4)) return false; } else if(f.rooms!=+amb) return false; }
+                if(ba && !(f.bathrooms>=ba)) return false;
+                if(gar==='yes' && !(f.garages>0)) return false;
+                if(gar==='no' && f.garages>0) return false;
+                if(sup && !(m2(p)>=sup)) return false;
+                var pc=p.price||{};
+                if(pr && pc.currency==='USD' && !(pc.amount<=pr)) return false;
+                if(pmin && pc.currency==='USD' && !(pc.amount>=pmin)) return false;
+                if(cred && !((p.flags||{}).accepts_credit)) return false;
+                if(fin && !((p.flags||{}).offers_financing)) return false;
+                if(q){ var hay=((p.title||'')+' '+locTxt(p)+' '+(p.code||'')+' '+(p.short_id||'')).toLowerCase(); if(hay.indexOf(q)<0) return false; }
+                return true;
+            });
+            if(sort==='price_asc') v.sort(function(a,b){return usdValue(a)-usdValue(b);});
+            else if(sort==='price_desc') v.sort(function(a,b){return usdValue(b)-usdValue(a);});
+            else if(sort==='recent') v.sort(function(a,b){return new Date(b.created_at||0)-new Date(a.created_at||0);});
+            else v.sort(function(a,b){return (b.images_count||0)-(a.images_count||0) || (new Date(b.created_at||0)-new Date(a.created_at||0));});
+
+            countEl.innerHTML='<b>'+v.length+'</b> '+(v.length===1?'propiedad':'propiedades');
+            clearBtn.style.display = (op||ty||zn||dm||pr||sort!=='destacadas'||q||est||amb||ba||pmin||sup||gar||cred||fin) ? 'inline' : 'none';
+            if(!v.length){ grid.innerHTML=''; stateEl.style.display='block'; stateEl.textContent='No encontramos propiedades con esos filtros. Probá con otros criterios.'; return; }
+            stateEl.style.display='none'; grid.innerHTML=v.map(card).join('');
+            syncURL(op,ty,zn,elDorm.value,elPrice.value,sort);
+        }
+
+        function syncURL(op,ty,zn,dm,pr,sort){
+            var q=new URLSearchParams();
+            if(op)q.set('op',op); if(ty)q.set('tipo',ty); if(zn)q.set('zona',zn);
+            if(dm)q.set('dorm',dm); if(pr)q.set('precio',pr); if(sort&&sort!=='destacadas')q.set('sort',sort);
+            var s=q.toString(); history.replaceState(null,'', s?('?'+s):location.pathname);
+        }
+
+        function fill(sel,values,labels){ values.forEach(function(v){ var o=document.createElement('option'); o.value=v; o.textContent=(labels&&labels[v])||v; sel.appendChild(o); }); }
+
+        function boot(data){
+            all=data;
+            var ops=[], types=[], zonas=[];
+            all.forEach(function(p){
+                if(p.operation_type && ops.indexOf(p.operation_type)<0) ops.push(p.operation_type);
+                if(p.property_type && types.indexOf(p.property_type)<0) types.push(p.property_type);
+                var z=zona(p); if(z && !isZip(z) && zonas.indexOf(z)<0) zonas.push(z);
+            });
+            ops.sort(); types.sort(function(a,b){return (TYPE[a]||a).localeCompare(TYPE[b]||b);}); zonas.sort(function(a,b){return a.localeCompare(b);});
+            fill(elOp,ops,OP); fill(elType,types,TYPE); fill(elZona,zonas,null);
+
+            var qp=new URLSearchParams(location.search);
+            if(qp.get('op')) elOp.value=qp.get('op');
+            if(qp.get('tipo')) elType.value=qp.get('tipo');
+            if(qp.get('zona')) elZona.value=qp.get('zona');
+            if(qp.get('dorm')) elDorm.value=qp.get('dorm');
+            if(qp.get('precio')) elPrice.value=qp.get('precio');
+            if(qp.get('sort')) elSort.value=qp.get('sort');
+
+            var controls=[elOp,elType,elZona,elDorm,elPrice,elSort,elQ,elEstado,elAmb,elBath,elPmin,elSup,elGarage,elCred,elFin];
+            controls.forEach(function(el){ el.addEventListener('change',apply); el.addEventListener('input',apply); });
+            btnMas.addEventListener('click',function(){ filtrosMas.classList.toggle('open'); btnMas.classList.toggle('open'); });
+            clearBtn.addEventListener('click',function(){
+                [elOp,elType,elZona,elDorm,elPrice,elQ,elEstado,elAmb,elBath,elPmin,elSup,elGarage].forEach(function(e){e.value='';});
+                elSort.value='destacadas'; elCred.checked=false; elFin.checked=false; apply();
+            });
+            apply();
+        }
+
+        grid.innerHTML=Array(8).fill('<div class="skeleton sk-card"></div>').join('');
+        // Cotización del dólar oficial (misma fuente que la calculadora) para ordenar ARS vs USD
+        fetch('https://dolarapi.com/v1/dolares/oficial').then(function(r){return r.json();}).then(function(d){ dolar=d.venta||d.compra||0; if(all.length) apply(); }).catch(function(){});
+        fetch(API).then(function(r){return r.json();}).then(function(d){
+            var data=Array.isArray(d)?d:(d.data||[]);
+            if(!data.length){ grid.innerHTML=''; stateEl.style.display='block'; stateEl.textContent='Por el momento no hay propiedades para mostrar.'; countEl.textContent=''; return; }
+            boot(data);
+        }).catch(function(){ grid.innerHTML=''; countEl.textContent=''; stateEl.style.display='block'; stateEl.textContent='No pudimos cargar las propiedades en este momento. Volvé a intentar en unos minutos.'; });
+    })();
+    </script>
+</body>
+</html>

@@ -6,6 +6,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://www.teamscaglia.com/propiedades/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.teamscaglia.com/emprendimientos/wood-recoleta</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
