@@ -9,7 +9,7 @@ module.exports = function handler(req, res) {
     }
 
     const options = {
-        hostname: 'app.redsuma.com.ar',
+        hostname: 'admin.redsuma.com.ar',
         path: '/api/v1/properties?status=ACTIVE&include=agent,images&pageSize=50',
         method: 'GET',
         headers: { 'Authorization': 'Bearer ' + apiKey },
