@@ -313,16 +313,6 @@
             object-fit: cover;
         }
 
-        /* Fallback para mobile (no autoplay) */
-        .hero-video-fallback {
-            position: absolute;
-            inset: 0;
-            background-image: url('https://images.unsplash.com/photo-1589909202802-8f4aadce1849?w=1800&auto=format&fit=crop');
-            background-size: cover;
-            background-position: center;
-            display: none;
-        }
-
         .hero-dim {
             position: absolute;
             inset: 0;
@@ -1287,7 +1277,7 @@
     <section class="hero" id="inicio">
         <div class="hero-bg" id="heroBg">
             <div class="hero-video">
-                <video autoplay muted loop playsinline>
+                <video autoplay muted loop playsinline webkit-playsinline preload="auto">
                     <source src="https://videos.pexels.com/video-files/36422291/15443516_2560_1440_25fps.mp4" type="video/mp4">
                 </video>
             </div>
@@ -2200,6 +2190,23 @@
         renderProps();
         setupDragCarousel(document.querySelector('.t-marquee')); // carrusel de reseñas
     </script>
+<script>
+    // Fuerza la reproducción del video del hero (mobile suele requerir play() explícito)
+    (function () {
+        var v = document.querySelector('.hero-video video');
+        if (!v) return;
+        v.muted = true;
+        v.setAttribute('muted', '');
+        function tryPlay() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        tryPlay();
+        v.addEventListener('canplay', tryPlay, { once: true });
+        v.addEventListener('loadeddata', tryPlay, { once: true });
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) tryPlay(); });
+        ['touchstart', 'click'].forEach(function (ev) {
+            document.addEventListener(ev, tryPlay, { once: true, passive: true });
+        });
+    })();
+</script>
 <script src="/ka.js" defer></script>
 </body>
 </html>

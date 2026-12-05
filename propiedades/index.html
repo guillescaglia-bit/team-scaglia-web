@@ -29,7 +29,8 @@
         .hero .eyebrow { font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.6); margin-bottom:12px; }
         .hero h1 { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(30px,5vw,46px); line-height:1.05; }
 
-        .filtros-wrap { background:var(--off); padding:22px 24px 6px; position:sticky; top:60px; z-index:20; }
+        .filtros-wrap { background:var(--off); padding:22px 24px 6px; position:sticky; top:60px; z-index:20; transition:transform .28s ease; }
+        .filtros-wrap.filtros-hidden { transform:translateY(-130%); }
         .filtros { max-width:1260px; margin:0 auto; background:var(--bg); border:1px solid var(--line); border-radius:16px; box-shadow:0 6px 22px rgba(0,0,0,.06); padding:16px 18px; display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap; }
         .fg { display:flex; flex-direction:column; gap:6px; flex:1 1 126px; min-width:112px; }
         .fg label { font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding-left:2px; }
@@ -113,9 +114,6 @@
 
             <div class="filtros-mas" id="filtrosMas">
                 <div class="fg fg-wide"><label>Buscar (barrio, dirección o código)</label><input type="search" id="fq" placeholder="Ej: Recoleta, Arenales, RS026913…"></div>
-                <div class="fg"><label>Estado</label><select id="festado">
-                    <option value="">Todos</option><option value="ACTIVE">Disponible</option><option value="RESERVED">Reservada</option><option value="NEGOTIATION">En negociación</option>
-                </select></div>
                 <div class="fg"><label>Ambientes</label><select id="famb">
                     <option value="">Cualquiera</option><option value="1">1 ambiente</option><option value="2">2 ambientes</option><option value="3">3 ambientes</option><option value="4">4+ ambientes</option>
                 </select></div>
@@ -166,7 +164,7 @@
 
         var all=[], grid=document.getElementById('grid'), stateEl=document.getElementById('state'), countEl=document.getElementById('count'), clearBtn=document.getElementById('clear');
         var elOp=g('fop'), elType=g('ftype'), elZona=g('fzona'), elDorm=g('fdorm'), elPrice=g('fprice'), elSort=g('fsort');
-        var elQ=g('fq'), elEstado=g('festado'), elAmb=g('famb'), elBath=g('fbath'), elPmin=g('fpmin'), elSup=g('fsup'), elGarage=g('fgarage'), elCred=g('fcredito'), elFin=g('ffinanc');
+        var elQ=g('fq'), elAmb=g('famb'), elBath=g('fbath'), elPmin=g('fpmin'), elSup=g('fsup'), elGarage=g('fgarage'), elCred=g('fcredito'), elFin=g('ffinanc');
         var btnMas=g('btnMas'), filtrosMas=g('filtrosMas');
         function g(id){ return document.getElementById(id); }
 
@@ -199,11 +197,9 @@
 
         function apply(){
             var op=elOp.value, ty=elType.value, zn=elZona.value, dm=+elDorm.value||0, pr=+elPrice.value||0, sort=elSort.value;
-            var q=(elQ.value||'').toLowerCase().trim(), est=elEstado.value, amb=elAmb.value, ba=+elBath.value||0, pmin=+elPmin.value||0, sup=+elSup.value||0, gar=elGarage.value, cred=elCred.checked, fin=elFin.checked;
+            var q=(elQ.value||'').toLowerCase().trim(), amb=elAmb.value, ba=+elBath.value||0, pmin=+elPmin.value||0, sup=+elSup.value||0, gar=elGarage.value, cred=elCred.checked, fin=elFin.checked;
             var v=all.filter(function(p){
-                var gr=stGroup(p.status);
-                if(!VISIBLE[gr]) return false;
-                if(est && gr!==est) return false;
+                if(!VISIBLE[stGroup(p.status)]) return false;
                 if(op && p.operation_type!==op) return false;
                 if(ty && p.property_type!==ty) return false;
                 if(zn && zona(p)!==zn) return false;
@@ -228,7 +224,7 @@
             else v.sort(function(a,b){return (b.images_count||0)-(a.images_count||0) || (new Date(b.created_at||0)-new Date(a.created_at||0));});
 
             countEl.innerHTML='<b>'+v.length+'</b> '+(v.length===1?'propiedad':'propiedades');
-            clearBtn.style.display = (op||ty||zn||dm||pr||sort!=='destacadas'||q||est||amb||ba||pmin||sup||gar||cred||fin) ? 'inline' : 'none';
+            clearBtn.style.display = (op||ty||zn||dm||pr||sort!=='destacadas'||q||amb||ba||pmin||sup||gar||cred||fin) ? 'inline' : 'none';
             if(!v.length){ grid.innerHTML=''; stateEl.style.display='block'; stateEl.textContent='No encontramos propiedades con esos filtros. Probá con otros criterios.'; return; }
             stateEl.style.display='none'; grid.innerHTML=v.map(card).join('');
             syncURL(op,ty,zn,elDorm.value,elPrice.value,sort);
@@ -262,15 +258,23 @@
             if(qp.get('precio')) elPrice.value=qp.get('precio');
             if(qp.get('sort')) elSort.value=qp.get('sort');
 
-            var controls=[elOp,elType,elZona,elDorm,elPrice,elSort,elQ,elEstado,elAmb,elBath,elPmin,elSup,elGarage,elCred,elFin];
+            var controls=[elOp,elType,elZona,elDorm,elPrice,elSort,elQ,elAmb,elBath,elPmin,elSup,elGarage,elCred,elFin];
             controls.forEach(function(el){ el.addEventListener('change',apply); el.addEventListener('input',apply); });
             btnMas.addEventListener('click',function(){ filtrosMas.classList.toggle('open'); btnMas.classList.toggle('open'); });
             clearBtn.addEventListener('click',function(){
-                [elOp,elType,elZona,elDorm,elPrice,elQ,elEstado,elAmb,elBath,elPmin,elSup,elGarage].forEach(function(e){e.value='';});
+                [elOp,elType,elZona,elDorm,elPrice,elQ,elAmb,elBath,elPmin,elSup,elGarage].forEach(function(e){e.value='';});
                 elSort.value='destacadas'; elCred.checked=false; elFin.checked=false; apply();
             });
             apply();
         }
+
+        // Ocultar la barra de filtros al bajar, mostrarla al subir (clave en mobile)
+        var fwrap=document.querySelector('.filtros-wrap'), lastY=0;
+        window.addEventListener('scroll', function(){
+            var y=window.pageYOffset||document.documentElement.scrollTop;
+            if(y>lastY && y>180) fwrap.classList.add('filtros-hidden'); else fwrap.classList.remove('filtros-hidden');
+            lastY=y;
+        }, {passive:true});
 
         grid.innerHTML=Array(8).fill('<div class="skeleton sk-card"></div>').join('');
         // Cotización del dólar oficial (misma fuente que la calculadora) para ordenar ARS vs USD

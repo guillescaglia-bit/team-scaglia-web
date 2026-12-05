@@ -47,6 +47,7 @@ module.exports = async function handler(req, res) {
     });
     if (!params.include) params.include = 'agent,images';
     if (!params.pageSize) params.pageSize = '100';
+    if (!params.status) params.status = 'ACTIVE'; // solo propiedades disponibles (no archivadas/cerradas/vencidas)
 
     try {
         const first = await fetchPage(apiKey, params, 1);
