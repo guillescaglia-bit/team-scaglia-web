@@ -3,6 +3,7 @@
   "outputDirectory": ".",
   "framework": null,
   "redirects": [
+    { "source": "/carolina-klachko", "destination": "/", "permanent": false },
     { "source": "/desarrollos/wood-recoleta", "destination": "/emprendimientos/wood-recoleta", "permanent": false },
     { "source": "/desarrollos/wood-recoleta/:path*", "destination": "/emprendimientos/wood-recoleta/:path*", "permanent": false }
   ],
