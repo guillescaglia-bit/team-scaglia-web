@@ -319,7 +319,7 @@
   <div class="disc">
     <p>Los valores son estimativos y no constituyen un presupuesto.</p>
     <p>Los gastos notariales son una estimación. El importe definitivo lo informa la escribanía actuante.</p>
-    <p>Alícuotas y topes según la Ley Tarifaria 2026 de la Ciudad de Buenos Aires. Aplica sólo a operaciones en CABA.</p>
+    <p>Alícuotas y topes según la Ley Tarifaria <span id="anioLey">2026</span> de la Ciudad de Buenos Aires. Aplica sólo a operaciones en CABA.</p>
   </div>
 
   <div class="cta">
@@ -333,12 +333,20 @@
 <div class="toast" id="toast">Copiado ✓</div>
 
 <script>
-// ===== Parámetros fiscales — Ley Tarifaria 2026 CABA (actualizar 1 vez al año) =====
-var TOPE_SELLOS       = 226100000;   // pesos
-var ALICUOTA_REDUCIDA = 0.027;       // 2,7 %
-var ALICUOTA_GENERAL  = 0.035;       // 3,5 %
+// ===== Parámetros fiscales — Ley Tarifaria CABA (actualizar 1 vez al año) =====
+// Cada año tiene su tope. Se elige solo por la fecha de hoy en Buenos Aires,
+// así el 1/1 pasa al año nuevo sin tocar nada. Para un año nuevo, sumá una línea.
+var TOPES_SELLOS = {
+  2026: 226100000,   // Ley Tarifaria 2026 (Ley 6927), art. 34
+  2027: 291000000    // Ley Impositiva 2027 (Ley 7020), arts. 34 y 37
+};
+var ANIO_HOY = new Date(Date.now() - 3*3600*1000).getUTCFullYear(); // hora de Buenos Aires (UTC-3)
+var ANIO_VIGENCIA = 2026;
+for (var a in TOPES_SELLOS){ a = +a; if (a <= ANIO_HOY && a > ANIO_VIGENCIA) ANIO_VIGENCIA = a; }
+var TOPE_SELLOS       = TOPES_SELLOS[ANIO_VIGENCIA];   // pesos
+var ALICUOTA_REDUCIDA = 0.027;       // 2,7 % (sin cambio en 2027)
+var ALICUOTA_GENERAL  = 0.035;       // 3,5 % (sin cambio en 2027)
 var IVA               = 0.21;        // 21 %
-var ANIO_VIGENCIA     = 2026;
 
 // ===== Estado UI =====
 var juris = 'caba';
@@ -513,6 +521,7 @@ document.getElementById('segRol').addEventListener('click',function(e){
 });
 ['precio','bna','disp','vf','vir'].forEach(ligarMiles);
 ['pctEscribania','pctNotar'].forEach(function(id){ document.getElementById(id).addEventListener('input',calcular); });
+document.getElementById('anioLey').textContent = ANIO_VIGENCIA;
 ['vivienda'].forEach(function(id){ document.getElementById(id).addEventListener('change',calcular); });
 ['sellosQuien','escribaniaQuien'].forEach(function(id){ document.getElementById(id).addEventListener('change',calcular); });
 
